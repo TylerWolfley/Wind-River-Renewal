@@ -7,8 +7,8 @@ export const metadata = {
   applicationName: site.name,
   icons: {
     icon: [
-      { url: "/wrr-favicon.ico" },
-      { url: "/assets/logo-256.png", type: "image/png", sizes: "256x256" }
+      { url: "/assets/favicon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/wrr-favicon.ico" }
     ]
   }
 };
