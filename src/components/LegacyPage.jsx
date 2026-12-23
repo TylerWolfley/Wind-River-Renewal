@@ -1,6 +1,7 @@
 import Script from "next/script";
 
 export function LegacyPage({ page }) {
+  const bodyHtml = process.env.WRR_PRIVATE_PREVIEW === "1" ? page.bodyHtml.replace(/action="https:\/\/formspree\.io\/f\/mqadaqdp"/g, 'action="#preview-only"').replace(/method="POST"/gi, 'method="GET"') : page.bodyHtml;
   return (
     <>
       {page.redirectTo ? (
@@ -23,7 +24,7 @@ export function LegacyPage({ page }) {
           dangerouslySetInnerHTML={{ __html: json }}
         />
       ))}
-      <div className="legacy-page" dangerouslySetInnerHTML={{ __html: page.bodyHtml }} />
+      <div className="legacy-page" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
       {(page.scripts || []).map(src => <Script key={src} src={src} strategy="afterInteractive" />)}
     </>
   );

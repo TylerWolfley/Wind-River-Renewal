@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "node scripts/preview.mjs",
     "preview": "node scripts/preview.mjs",
-    "inventory": "node scripts/extract-legacy-content.mjs"
+    "inventory": "node scripts/extract-legacy-content.mjs",
+    "check:export": "node scripts/check-export.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

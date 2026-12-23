@@ -254,7 +254,14 @@ function buildPage(file, sitemapEntries) {
   const robotsContent = getMeta(head, "robots", "name");
   const includeInSitemap =
     (sitemapEntries.has(route) || sitemapEntries.has(publicPath)) && route !== "/locations/casper" && route !== "/about";
-  const body = getBody(html).replace(/<!-- WRR_QUOTE_FORM city="([^"]*)" -->/g, (_, city) =>
+  const chrome = (name) => fs.readFileSync(path.join(root, "src/content", name), "utf8");
+  const currentSection = route.startsWith("/locations") || route.startsWith("/junk-removal-") ? "locations" : route.slice(1);
+  const header = chrome("brand-header.html").replace(/\{\{([a-z]+)_current\}\}/g, (_, key) => key === currentSection ? 'aria-current="page"' : "");
+  const body = getBody(html)
+    .replace("<!-- WRR_HEADER -->", header)
+    .replace("<!-- WRR_FOOTER -->", chrome("brand-footer.html"))
+    .replace("<!-- WRR_STICKY -->", chrome("brand-sticky.html"))
+    .replace(/<!-- WRR_QUOTE_FORM city="([^"]*)" -->/g, (_, city) =>
     fs.readFileSync(path.join(root, "src/content/quote-form.html"), "utf8").replaceAll("{{city}}", city)
   );
   const scripts = [...body.matchAll(/<script\s+[^>]*src="([^"]+)"[^>]*><\/script>/g)].map(match => mapHref(match[1], route));

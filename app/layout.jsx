@@ -13,12 +13,14 @@ export const metadata = {
   }
 };
 
+const isReview = process.env.WRR_PRIVATE_PREVIEW === "1";
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-preview={isReview ? "true" : undefined}>
       <head>
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />
-        <link rel="dns-prefetch" href="//www.googletagmanager.com" />
+        {!isReview && <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="" />}
+        {!isReview && <link rel="dns-prefetch" href="//www.googletagmanager.com" />}
         <link rel="stylesheet" href="/assets/style.css" />
       </head>
       <body className="light">
@@ -36,6 +38,7 @@ export default function RootLayout({ children }) {
             `
           }}
         />
+        {!isReview && <>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${site.gaMeasurementId}`}
           strategy="afterInteractive"
@@ -52,6 +55,7 @@ export default function RootLayout({ children }) {
             `
           }}
         />
+        </>}
         {children}
       </body>
     </html>

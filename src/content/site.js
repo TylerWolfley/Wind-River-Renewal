@@ -36,6 +36,7 @@ export const site = {
     "Property turnover",
     "Debris removal",
     "Estate cleanouts",
-    "Foreclosure cleanouts"
+    "Foreclosure cleanouts",
+    "Vehicle removal"
   ]
 };

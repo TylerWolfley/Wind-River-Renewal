@@ -1,5 +1,5 @@
 // Run after inventory + build against scripts/preview.mjs --test.
-// All external requests are intercepted; Formspree never receives a test lead.
+// All external requests are intercepted; preview forms must never attempt a real lead.
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -13,15 +13,12 @@ const check = (name, value) => { results[value ? 'passes' : 'failures'].push(nam
  const { pages, legacyRedirects } = await import('../src/content/generated-pages.js');
  const browser = await chromium.launch({ executablePath: process.env.BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
  const context = await browser.newContext();
- let responseMode = 'error', posts = [];
+ let posts = [];
  await context.route('**/*', async route => {
   const req = route.request(), url = new URL(req.url());
   if (url.hostname === 'formspree.io') {
    posts.push(req.postData());
-   if (responseMode === 'network') return route.abort('failed');
-   if (responseMode === 'timeout') return;
-   if (responseMode === 'slow') { await new Promise(r => setTimeout(r, 500)); }
-   return route.fulfill({ status: responseMode === 'error' ? 422 : 200, contentType:'application/json', body: responseMode === 'invalid' ? 'not json' : JSON.stringify({ok:responseMode === 'success' || responseMode === 'slow'}) });
+   return route.abort('failed');
   }
   if (url.origin === base) return route.continue();
   results.externalRequestsBlocked++; return route.abort();
@@ -73,7 +70,8 @@ const check = (name, value) => { results[value ? 'passes' : 'failures'].push(nam
  const sitemap=await (await context.request.get(base+'/sitemap.xml')).text();
  check('Sitemap contains all intended routes',pages.filter(p=>p.includeInSitemap).every(p=>sitemap.includes(p.publicPath==='/'?'https://windriverrenewal.com':p.canonical)));
  check('Sitemap excludes thanks and alias',!sitemap.includes('/thanks/')&&!sitemap.includes('/locations/casper/'));
- check('Robots references sitemap',(await (await context.request.get(base+'/robots.txt')).text()).includes('https://windriverrenewal.com/sitemap.xml'));
+ const robots = await (await context.request.get(base+'/robots.txt')).text();
+ check('Robots has appropriate mode', process.env.WRR_PRIVATE_PREVIEW === '1' ? robots.includes('Disallow: /') : robots.includes('https://windriverrenewal.com/sitemap.xml'));
 
  for(const width of [1440,375,390]) {
   await page.setViewportSize({width,height:width===1440?1000:844});
@@ -89,30 +87,28 @@ const check = (name, value) => { results[value ? 'passes' : 'failures'].push(nam
    await page.locator('.quote-details summary').focus(); await page.keyboard.press('Enter');
    check(`${width} ${route} optional keyboard toggle`,await page.locator('.quote-details').getAttribute('open')!==null);
    await page.locator('#q-access').fill('One flight of stairs'); await page.locator('.quote-details summary').click();
-   responseMode='error'; await submit.click(); await page.waitForFunction(()=>document.querySelector('.form-status').classList.contains('error'));
-   check(`${width} ${route} failure retains input and re-enables`,await submit.isEnabled()&&await page.locator('#q-name').inputValue()==='Local test only');
+   await submit.click();
+   await page.waitForFunction(()=>document.querySelector('.form-status').textContent.startsWith('Preview only.'));
+   check(`${width} ${route} preview reports no inquiry`,posts.length===count && await submit.isEnabled());
    check(`${width} ${route} no false lead`,await page.evaluate(()=>window.testEvents.filter(e=>e[1]==='generate_lead').length)===0);
-   responseMode='slow'; const before=posts.length; await submit.click(); await page.locator('.quote-form').evaluate(el=>{el.requestSubmit();el.requestSubmit()});
-   await page.waitForFunction(()=>document.querySelector('.form-status').textContent.startsWith('Your request was sent.'));
-   check(`${width} ${route} confirmed success and duplicate prevention`,posts.length===before+1&&await submit.isDisabled());
-   check(`${width} ${route} one lead after success`,await page.evaluate(()=>window.testEvents.filter(e=>e[1]==='generate_lead').length)===1);
-   check(`${width} ${route} UTM and optional notes submitted`,posts.at(-1).includes('safe-test')&&posts.at(-1).includes('One flight of stairs'));
+   check(`${width} ${route} UTM and notes retained`,await page.locator('input[name=utm_source]').inputValue()==='safe-test'&&await page.locator('#q-access').inputValue()==='One flight of stairs');
   }
- }
- for(const mode of ['network','invalid','false','timeout']) {
-  await page.goto(base+'/quote/',{waitUntil:'networkidle'});
-  await page.locator('#q-name').fill('Local test'); await page.locator('#q-contact').fill('preview@example.invalid'); await page.locator('#q-location').fill('Riverton'); await page.locator('#q-description').fill('Test only');
-  responseMode=mode; await page.locator('.quote-form button').click();
-  await page.waitForFunction(()=>document.querySelector('.form-status').classList.contains('error'),{},{timeout:35000});
-  check(mode+' response does not fake success',await page.locator('.quote-form button').isEnabled());
  }
  await page.goto(base+'/quote/',{waitUntil:'networkidle'});
  check('Photos offered by text, not unsupported upload',await page.locator('#q-photos').count()===0 && await page.locator('a[href="sms:+13073494694"]').count()>0);
  await page.goto(base+'/gallery/',{waitUntil:'networkidle'});
  check('Gallery has no carousel',await page.locator('[aria-roledescription="carousel"]').count()===0);
- check('Gallery preserves eleven job photos',await page.locator('.photo-grid figure').count()===11);
- check('All gallery photos visible without a disclosure',await page.locator('.photo-grid figure:visible').count()===11 && await page.locator('.more-photos').count()===0);
- check('Garage gallery location neutral',!(await page.locator('.photo-grid figure').first().innerText()).match(/Riverton|Natrona|Casper/));
+ check('Gallery preserves thirteen job photos',await page.locator('.gallery-grid figure').count()===13);
+ check('All gallery photos visible without a disclosure',await page.locator('.gallery-grid figure:visible').count()===13 && await page.locator('.more-photos').count()===0);
+ check('Garage gallery location neutral',!(await page.locator('.gallery-grid figure').first().innerText()).match(/Riverton|Natrona|Casper/));
+ await page.getByRole('button',{name:'Light demolition',exact:true}).click();
+ check('Gallery filter displays relevant jobs',await page.locator('.gallery-grid figure:visible').count()===3);
+ await page.locator('.gallery-grid figure:visible a').first().click();
+ check('Photo enlarges in dialog',await page.getByRole('dialog').isVisible());
+ await page.getByRole('button',{name:'Next photo'}).click();
+ await page.keyboard.press('Escape');
+ check('Gallery escape closes photo',!(await page.getByRole('dialog').isVisible()));
+ check('No external form submissions',posts.length===0);
  for(const width of [1440,375,390]) {
   await page.setViewportSize({width,height:width===1440?1000:844});
   for(const route of ['/','/quote/','/services/','/gallery/','/junk-removal-casper/']) {

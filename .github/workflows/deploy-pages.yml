@@ -36,8 +36,14 @@ jobs:
       - name: Regenerate migration content
         run: npm run inventory
 
+      - name: Test inquiry handling (mock network only)
+        run: node --test scripts/check-inquiries.mjs
+
       - name: Build static export
         run: npm run build
+
+      - name: Verify exported routes, assets, lead form and SEO
+        run: npm run check:export
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

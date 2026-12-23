@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
     title: page.title,
     description: page.description || undefined,
     applicationName: page.applicationName || "Wind River Renewal",
-    robots: page.robots || undefined,
+    robots: process.env.WRR_PRIVATE_PREVIEW === "1" ? "noindex,nofollow" : page.robots || undefined,
     alternates: {
       canonical: page.canonical
     },
