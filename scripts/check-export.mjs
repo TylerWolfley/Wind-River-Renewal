@@ -79,6 +79,12 @@ for (const page of pages.filter(p=>p.includeInSitemap)) {
   check(page.openGraph?.url === page.canonical, `Open Graph canonical mismatch: ${page.publicPath}`);
   check(body.includes('href="/quote/"') || body.includes('href="/quote/?service='), `No quote route: ${page.publicPath}`);
 }
+// Responsive service photos use existing image assets; keep high-resolution fallbacks.
+for (const name of ["junk-removal-lander-wy-foreclosure-collage","property-turnover-riverton-wyoming","debris-removal-riverton-wy-foreclosure-before-after","light-demo-lander-wy-estate-cleanout-before-after"]) {
+  const base = `/assets/images/optimized/${name}`;
+  const image = [...serviceBody.matchAll(/<img\b[^>]*>/g)].map(m=>m[0]).find(tag=>tag.includes(`src="${base}-960.webp"`));
+  check(image?.includes(`srcset="${base}-640.webp 640w, ${base}-960.webp 960w"`) && image?.includes('sizes="(max-width: 600px) calc(104vw - 42px), (max-width: 850px) 96vw, (max-width: 1216px) 46vw, 556px"') && image?.includes('loading="lazy"') && /alt="[^"]+"/.test(image), `Missing responsive service-photo attributes: ${name}`);
+}
 const robots = read("/robots.txt");
 check(preview ? robots.includes("Disallow: /") : robots.includes(`Sitemap: ${site}/sitemap.xml`), "Wrong robots configuration");
 const sitemap = read("/sitemap.xml");
