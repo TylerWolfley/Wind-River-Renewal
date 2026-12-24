@@ -3,12 +3,12 @@ export const locations = [
   { slug: "lander", name: "Lander", state: "WY", county: "Fremont County", href: "/junk-removal-lander" },
   { slug: "dubois-wy", name: "Dubois", state: "WY", county: "Fremont County", href: "/junk-removal-dubois-wy" },
   { slug: "casper", name: "Casper", state: "WY", county: "Natrona County", href: "/junk-removal-casper" },
-  { slug: "hudson", name: "Hudson", state: "WY", county: "Fremont County", href: "/locations/hudson" },
+  { slug: "hudson", name: "Hudson", state: "WY", county: "Fremont County", href: "/junk-removal-riverton/#hudson" },
   { slug: "shoshoni", name: "Shoshoni", state: "WY", county: "Fremont County", href: "/locations/shoshoni" },
   { slug: "pavillion", name: "Pavillion", state: "WY", county: "Fremont County", href: "/locations/pavillion" },
   { slug: "fort-washakie", name: "Fort Washakie", state: "WY", county: "Fremont County", href: "/locations/fort-washakie" },
   { slug: "ethete", name: "Ethete", state: "WY", county: "Fremont County", href: "/locations/ethete" },
-  { slug: "mills", name: "Mills", state: "WY", county: "Natrona County", href: "/locations/mills" },
+  { slug: "mills", name: "Mills", state: "WY", county: "Natrona County", href: "/junk-removal-casper/#mills" },
   { slug: "evansville", name: "Evansville", state: "WY", county: "Natrona County", href: "/locations/evansville" },
   { slug: "bar-nunn", name: "Bar Nunn", state: "WY", county: "Natrona County", href: "/locations/bar-nunn" }
 ];

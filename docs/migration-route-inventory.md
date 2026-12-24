@@ -1,6 +1,6 @@
 # Wind River Renewal Migration Inventory
 
-Generated: 2026-12-22T23:34:55.869Z
+Generated: 2026-12-24T16:54:47.004Z
 
 ## Route Inventory
 
@@ -13,20 +13,20 @@ Generated: 2026-12-22T23:34:55.869Z
 | contact.html                 | /contact.html                 | /contact/                 | https://windriverrenewal.com/contact/                 | 1       | 0     | yes     |
 | quote.html                   | /quote.html                   | /quote/                   | https://windriverrenewal.com/quote/                   | 0       | 1     | yes     |
 | thanks.html                  | /thanks.html                  | /thanks/                  | https://windriverrenewal.com/thanks/                  | 0       | 0     | no      |
-| junk-removal-riverton.html   | /junk-removal-riverton.html   | /junk-removal-riverton/   | https://windriverrenewal.com/junk-removal-riverton/   | 2       | 1     | yes     |
-| junk-removal-lander.html     | /junk-removal-lander.html     | /junk-removal-lander/     | https://windriverrenewal.com/junk-removal-lander/     | 2       | 1     | yes     |
-| junk-removal-dubois-wy.html  | /junk-removal-dubois-wy.html  | /junk-removal-dubois-wy/  | https://windriverrenewal.com/junk-removal-dubois-wy/  | 2       | 1     | yes     |
-| junk-removal-casper.html     | /junk-removal-casper.html     | /junk-removal-casper/     | https://windriverrenewal.com/junk-removal-casper/     | 2       | 1     | yes     |
+| junk-removal-riverton.html   | /junk-removal-riverton.html   | /junk-removal-riverton/   | https://windriverrenewal.com/junk-removal-riverton/   | 3       | 1     | yes     |
+| junk-removal-lander.html     | /junk-removal-lander.html     | /junk-removal-lander/     | https://windriverrenewal.com/junk-removal-lander/     | 3       | 1     | yes     |
+| junk-removal-dubois-wy.html  | /junk-removal-dubois-wy.html  | /junk-removal-dubois-wy/  | https://windriverrenewal.com/junk-removal-dubois-wy/  | 3       | 1     | yes     |
+| junk-removal-casper.html     | /junk-removal-casper.html     | /junk-removal-casper/     | https://windriverrenewal.com/junk-removal-casper/     | 3       | 1     | yes     |
 | locations/index.html         | /locations/index.html         | /locations/               | https://windriverrenewal.com/locations/               | 1       | 0     | yes     |
-| locations/bar-nunn.html      | /locations/bar-nunn.html      | /locations/bar-nunn/      | https://windriverrenewal.com/locations/bar-nunn/      | 2       | 0     | yes     |
+| locations/bar-nunn.html      | /locations/bar-nunn.html      | /locations/bar-nunn/      | https://windriverrenewal.com/locations/bar-nunn/      | 3       | 0     | yes     |
 | locations/casper.html        | /locations/casper.html        | /junk-removal-casper/     | https://windriverrenewal.com/junk-removal-casper/     | 0       | 0     | no      |
-| locations/ethete.html        | /locations/ethete.html        | /locations/ethete/        | https://windriverrenewal.com/locations/ethete/        | 2       | 0     | yes     |
-| locations/evansville.html    | /locations/evansville.html    | /locations/evansville/    | https://windriverrenewal.com/locations/evansville/    | 2       | 0     | yes     |
-| locations/fort-washakie.html | /locations/fort-washakie.html | /locations/fort-washakie/ | https://windriverrenewal.com/locations/fort-washakie/ | 2       | 0     | yes     |
-| locations/hudson.html        | /locations/hudson.html        | /locations/hudson/        | https://windriverrenewal.com/locations/hudson/        | 2       | 0     | yes     |
-| locations/mills.html         | /locations/mills.html         | /locations/mills/         | https://windriverrenewal.com/locations/mills/         | 2       | 0     | yes     |
-| locations/pavillion.html     | /locations/pavillion.html     | /locations/pavillion/     | https://windriverrenewal.com/locations/pavillion/     | 2       | 0     | yes     |
-| locations/shoshoni.html      | /locations/shoshoni.html      | /locations/shoshoni/      | https://windriverrenewal.com/locations/shoshoni/      | 2       | 0     | yes     |
+| locations/ethete.html        | /locations/ethete.html        | /locations/ethete/        | https://windriverrenewal.com/locations/ethete/        | 3       | 0     | yes     |
+| locations/evansville.html    | /locations/evansville.html    | /locations/evansville/    | https://windriverrenewal.com/locations/evansville/    | 3       | 0     | yes     |
+| locations/fort-washakie.html | /locations/fort-washakie.html | /locations/fort-washakie/ | https://windriverrenewal.com/locations/fort-washakie/ | 3       | 0     | yes     |
+| locations/hudson.html        | /locations/hudson.html        | /locations/hudson/        | https://windriverrenewal.com/locations/hudson/        | 3       | 0     | yes     |
+| locations/mills.html         | /locations/mills.html         | /locations/mills/         | https://windriverrenewal.com/locations/mills/         | 3       | 0     | yes     |
+| locations/pavillion.html     | /locations/pavillion.html     | /locations/pavillion/     | https://windriverrenewal.com/locations/pavillion/     | 3       | 0     | yes     |
+| locations/shoshoni.html      | /locations/shoshoni.html      | /locations/shoshoni/      | https://windriverrenewal.com/locations/shoshoni/      | 3       | 0     | yes     |
 
 ## Redirect Strategy
 
