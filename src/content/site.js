@@ -10,9 +10,9 @@ export const site = {
   facebook: "https://www.facebook.com/WindRiverRenewal",
   gaMeasurementId: "G-038JRWGVWW",
   hours: {
-    label: "Open daily 9 to 5",
-    opens: "09:00",
-    closes: "17:00",
+    label: "Open daily 7am–8pm",
+    opens: "07:00",
+    closes: "20:00",
     days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
   },
   serviceAreas: [
