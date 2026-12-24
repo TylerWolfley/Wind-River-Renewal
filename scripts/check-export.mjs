@@ -84,5 +84,26 @@ check(preview ? robots.includes("Disallow: /") : robots.includes(`Sitemap: ${sit
 const sitemap = read("/sitemap.xml");
 for (const p of pages.filter(p=>p.includeInSitemap)) check(sitemap.includes(p.canonical), `Sitemap missing ${p.publicPath}`);
 for(const f of ["/assets/favicon-96.png","/wrr-favicon.ico","/googlee5f37954b812ad70.html"]) check(fs.existsSync(file(f)), `Missing existing asset ${f}`);
+
+// Keep one service-area business identity; city pages describe service, not branch offices.
+const businessId = site + "/#business";
+const cityPages = pages.filter(p => p.publicPath.startsWith("/junk-removal-") || (p.publicPath.startsWith("/locations/") && p.publicPath !== "/locations/" && !p.redirectTo));
+check(cityPages.length === 12, "Unexpected service-area page count");
+for (const page of cityPages) {
+  const pathname = page.publicPath;
+  if (!fs.existsSync(file(pathname))) continue;
+  const schemas = [...read(pathname).matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  const business = schemas.find(s => s["@type"] === "HomeAndConstructionBusiness");
+  const service = schemas.find(s => s["@type"] === "Service");
+  check(business?.["@id"] === businessId && business?.address?.addressLocality === "Riverton", `${pathname}: inconsistent business identity`);
+  check(!business?.address?.streetAddress && !business?.address?.postalCode, `${pathname}: private service-area address exposed`);
+  check(service?.provider?.["@id"] === businessId && service?.["@id"] === page.canonical + "#service" && service?.url === page.canonical && service?.areaServed?.some(a => a["@type"] === "City"), `${pathname}: inconsistent city service identity`);
+  check(business?.openingHoursSpecification?.length === 1 && business.openingHoursSpecification[0].opens === "07:00" && business.openingHoursSpecification[0].closes === "20:00" && business.openingHoursSpecification[0].dayOfWeek.length === 7, `${pathname}: incorrect business hours`);
+}
+const riverton = corpus.get("/junk-removal-riverton/") || "";
+const casper = corpus.get("/junk-removal-casper/") || "";
+check(riverton.includes("Garage cleanout · Riverton, WY") && riverton.includes("property-turnover-riverton-wyoming-960.jpg") && riverton.includes('href="/services/#property-cleanouts"'), "Missing authentic Riverton evidence or service link");
+check(casper.includes("Garage cleanout in Riverton, WY · Example of our work") && casper.includes("We travel from Riverton") && casper.includes('href="/services/#light-demolition"'), "Casper coverage or photo provenance changed");
+
 console.log(`${pages.length} routes, ${assertions} checks, ${failures.length} failures (${preview ? "private preview" : "production"}).`);
 if(failures.length){ console.error(failures.join("\n")); process.exit(1); }
