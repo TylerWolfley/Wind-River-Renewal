@@ -111,7 +111,9 @@ const construction = pages.find(p => p.publicPath === constructionPath);
 const constructionBody = corpus.get(constructionPath) || "";
 check(construction?.includeInSitemap && construction.canonical === site + constructionPath, "Construction debris page must be indexable and canonical");
 check(construction?.jsonLd?.map(JSON.parse).some(s => s["@type"] === "Service" && s.provider?.["@id"] === businessId && s.url === site + constructionPath), "Construction debris service schema must use the existing business identity");
-check(constructionBody.includes('href="sms:+13073494694') && constructionBody.includes('href="/quote/?service=junk-removal"'), "Construction debris photo and quote actions missing");
+check(constructionBody.includes('href="sms:+13073494694') && (constructionBody.match(/href="\/quote\/\?service=construction-debris&amp;quote_from=construction-debris-removal"/g) || []).length === 2, "Construction debris photo and quote actions missing");
+const quoteBody = corpus.get("/quote/") || "";
+check(quoteBody.includes("<option>Construction debris removal</option>") && quoteBody.includes('id="q-construction-help"'), "Construction quote form intent and contextual prompt missing");
 for (const route of ["/services/", "/junk-removal-riverton/", "/junk-removal-lander/"]) {
   check((corpus.get(route) || "").includes('href="/construction-debris-removal/"'), `${route}: no link to construction debris removal`);
 }
