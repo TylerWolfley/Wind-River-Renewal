@@ -9,6 +9,7 @@ const generatedAt = new Date().toISOString();
 const topLevelOrder = [
   "index.html",
   "services.html",
+  "construction-debris-removal.html",
   "gallery.html",
   "about.html",
   "contact.html",
@@ -255,7 +256,7 @@ function buildPage(file, sitemapEntries) {
   const includeInSitemap =
     (sitemapEntries.has(route) || sitemapEntries.has(publicPath)) && route !== "/locations/casper" && route !== "/about";
   const chrome = (name) => fs.readFileSync(path.join(root, "src/content", name), "utf8");
-  const currentSection = route.startsWith("/locations") || route.startsWith("/junk-removal-") ? "locations" : route.slice(1);
+  const currentSection = route === "/construction-debris-removal" ? "services" : route.startsWith("/locations") || route.startsWith("/junk-removal-") ? "locations" : route.slice(1);
   const header = chrome("brand-header.html").replace(/\{\{([a-z]+)_current\}\}/g, (_, key) => key === currentSection ? 'aria-current="page"' : "");
   const body = getBody(html)
     .replace("<!-- WRR_HEADER -->", header)

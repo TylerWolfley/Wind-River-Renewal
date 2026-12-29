@@ -11,6 +11,11 @@
       "permanent": true
     },
     {
+      "source": "/construction-debris-removal.html",
+      "destination": "/construction-debris-removal/",
+      "permanent": true
+    },
+    {
       "source": "/gallery.html",
       "destination": "/gallery/",
       "permanent": true

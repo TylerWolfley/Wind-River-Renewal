@@ -105,5 +105,17 @@ const casper = corpus.get("/junk-removal-casper/") || "";
 check(riverton.includes("Garage cleanout · Riverton, WY") && riverton.includes("property-turnover-riverton-wyoming-960.jpg") && riverton.includes('href="/services/#property-cleanouts"'), "Missing authentic Riverton evidence or service link");
 check(casper.includes("Garage cleanout in Riverton, WY · Example of our work") && casper.includes("We travel from Riverton") && casper.includes('href="/services/#light-demolition"'), "Casper coverage or photo provenance changed");
 
+// A single useful haul-away page, with working internal routes and service-area identity.
+const constructionPath = "/construction-debris-removal/";
+const construction = pages.find(p => p.publicPath === constructionPath);
+const constructionBody = corpus.get(constructionPath) || "";
+check(construction?.includeInSitemap && construction.canonical === site + constructionPath, "Construction debris page must be indexable and canonical");
+check(construction?.jsonLd?.map(JSON.parse).some(s => s["@type"] === "Service" && s.provider?.["@id"] === businessId && s.url === site + constructionPath), "Construction debris service schema must use the existing business identity");
+check(constructionBody.includes('href="sms:+13073494694') && constructionBody.includes('href="/quote/?service=junk-removal"'), "Construction debris photo and quote actions missing");
+for (const route of ["/services/", "/junk-removal-riverton/", "/junk-removal-lander/"]) {
+  check((corpus.get(route) || "").includes('href="/construction-debris-removal/"'), `${route}: no link to construction debris removal`);
+}
+check(serviceBody.includes('id="exterior-cleanup"') && serviceBody.includes("Yard debris removal &amp; exterior cleanup") && serviceBody.includes("debris-removal-riverton-wy-foreclosure-before-after"), "Yard debris section must retain existing anchor and authentic Riverton photo");
+
 console.log(`${pages.length} routes, ${assertions} checks, ${failures.length} failures (${preview ? "private preview" : "production"}).`);
 if(failures.length){ console.error(failures.join("\n")); process.exit(1); }
