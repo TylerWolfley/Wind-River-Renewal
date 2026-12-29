@@ -10,9 +10,10 @@
   </div>
   <label for="q-location">Job location <input id="q-location" name="city_town" autocomplete="street-address" value="{{city}}" placeholder="Town or street address" required maxlength="300"></label>
   <label for="q-description">What needs to go? <textarea id="q-description" name="job_details" rows="4" required maxlength="6000" placeholder="Describe the work and anything that should stay."></textarea></label>
+  <p id="q-construction-help" class="help" hidden>What material is it, roughly how much is there, and is it already torn out? Let us know about heavy material or tight access.</p>
   <p class="help">Have photos? <a href="sms:+13073494694">Text them to 307-349-4694</a> with your name and job location. You can send this request first.</p>
   <details class="quote-details"><summary>Add job details <span>(optional)</span></summary>
-    <label for="q-service">Type of job <select id="q-service" name="service_type"><option value="">Not sure / leave blank</option><option>Whole-property cleanout</option><option>Estate cleanout</option><option>Rental turnover</option><option>Exterior cleanup</option><option>Junk removal / smaller load</option><option>Light demolition</option><option>Vehicle removal</option></select></label>
+    <label for="q-service">Type of job <select id="q-service" name="service_type"><option value="">Not sure / leave blank</option><option>Whole-property cleanout</option><option>Estate cleanout</option><option>Rental turnover</option><option>Exterior cleanup</option><option>Junk removal / smaller load</option><option>Construction debris removal</option><option>Light demolition</option><option>Vehicle removal</option></select></label>
     <label for="q-access">Access and special items <textarea id="q-access" name="access_notes" rows="3" placeholder="Stairs, long carries, heavy items, refrigerators, or anything else we should plan for." maxlength="3000"></textarea></label>
     <label for="q-timing">Timing needs <input id="q-timing" name="timing" placeholder="Preferred date or deadline" maxlength="300"></label>
     <label class="check-label" for="q-documentation"><input id="q-documentation" type="checkbox" name="photo_documentation" value="Requested"> I would like before-and-after photos.</label>

@@ -113,13 +113,22 @@
       'estate-cleanout': 'Estate cleanout',
       'rental-turnover': 'Rental turnover',
       'exterior-cleanup': 'Exterior cleanup',
+      'construction-debris': 'Construction debris removal',
       'light-demolition': 'Light demolition',
       'vehicle-removal': 'Vehicle removal',
     };
     const selectedService = serviceMap[params.get('service')];
     if (serviceSelect && typeof selectedService === 'string') serviceSelect.value = selectedService;
     const heading = form.querySelector('#quote-form-heading');
+    const constructionHelp = form.querySelector('#q-construction-help');
+    // This describes the service CTA clicked, not the customer's acquisition channel.
+    const quoteEntryPage = params.get('quote_from') === 'construction-debris-removal' ? '/construction-debris-removal/' : '';
     const syncHeading = () => {
+      if (constructionHelp && serviceSelect) {
+        constructionHelp.hidden = serviceSelect.value !== 'Construction debris removal';
+        if (constructionHelp.hidden) form.elements.job_details?.removeAttribute('aria-describedby');
+        else form.elements.job_details?.setAttribute('aria-describedby', 'q-construction-help');
+      }
       if (!heading || !serviceSelect) return;
       heading.textContent = serviceSelect.value ? serviceSelect.value.replace(' / smaller load', '') + ' quote' : 'Your job details';
     };
@@ -157,6 +166,7 @@
       const data = new FormData(form), value = contact.value.trim();
       data.set(value.includes('@') ? 'email' : 'phone', value);
       data.set('page_url', location.href);
+      if (quoteEntryPage) data.set('quote_entry_page', quoteEntryPage);
       data.set('message', ['Name: ' + data.get('name'), 'Contact: ' + value, 'Location: ' + data.get('city_town'), 'Job: ' + data.get('job_details'), 'Service: ' + (data.get('service_type') || 'Not specified'), 'Access: ' + (data.get('access_notes') || 'Not specified'), 'Timing: ' + (data.get('timing') || 'Not specified'), 'Photo documentation: ' + (data.get('photo_documentation') || 'Not requested')].join('\n'));
       if (!photos || !photos.files.length) data.delete('photos');
       const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 30000);
@@ -168,7 +178,7 @@
         sent = true;
         status.textContent = 'Your request was sent. We will review it and contact you. Your job is not booked yet.';
         button.textContent = 'Request sent'; status.focus();
-        track('generate_lead', { method: 'formspree', event_label: form.dataset.trackLabel, service_type: serviceSelect?.value || 'Not specified' });
+        track('generate_lead', { method: 'formspree', event_label: form.dataset.trackLabel, service_type: serviceSelect?.value || 'Not specified', ...(quoteEntryPage ? {quote_entry_page: quoteEntryPage} : {}) });
       } catch (error) {
         status.classList.add('error');
         if (fallback) fallback.hidden = false;
